@@ -10,7 +10,7 @@
 
 ## 下载与联系
 
-顶部和首页按钮进入下载区，下载区按钮打开 site.config.js 中的 downloadUrl。当前已接入 https://github.com/WhiteBloodC/LiteMC-Release/releases 。修改配置后运行 python build_site.py。下载链接在构建时写入页面，即使 JavaScript 不可用也能打开。邮箱使用 mailto 链接，交给访客自己的邮件应用处理，网页不会自动发送邮件。
+顶部和首页按钮进入下载区，下载区按钮打开 site.config.js 中的 downloadUrl。当前已接入 https://download.litemc.org/ 。修改配置后运行 python build_site.py。下载链接在构建时写入页面，即使 JavaScript 不可用也能打开。邮箱使用 mailto 链接，交给访客自己的邮件应用处理，网页不会自动发送邮件。
 
 ## 滚动方式
 
