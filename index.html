@@ -302,6 +302,7 @@ function renderTheme() {
 }
 function setLanguage(nextLanguage) {
   language = nextLanguage;
+  document.querySelectorAll('a[href^="https://download.litemc.org"]').forEach(a => {a.href = 'https://download.litemc.org/?lang=' + language;});
   document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en';
   document.title = copy[language].pageTitle;
   document.querySelector('meta[name="description"]').content = copy[language].description;
