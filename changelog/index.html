@@ -158,7 +158,21 @@
   const params=new URLSearchParams(window.location.search);
   if(params.get('lang')==='zh'||params.get('lang')==='en'){language=params.get('lang');}
   else{try{if(localStorage.getItem('litemc-language')==='zh')language='zh';}catch{}}
-  function cleanBody(text){return String(text||'').replace(/\r\n/g,'\n').replace(/^#{1,6}\s+/gm,'').replace(/\*\*([^*]+)\*\*/g,'$1').replace(/`([^`]+)`/g,'$1').trim();}
+  function pickSection(text,lang){
+    const raw=String(text||'').replace(/\r\n/g,'\n');
+    const sections={};
+    const re=/<details[^>]*>\s*<summary>([\s\S]*?)<\/summary>([\s\S]*?)(?:<\/details>|$)/gi;
+    let m;
+    while((m=re.exec(raw))){
+      const head=m[1];
+      if(/简体中文|中文|Chinese/i.test(head))sections.zh=m[2];
+      else if(/English/i.test(head))sections.en=m[2];
+    }
+    if(sections[lang])return sections[lang];
+    if(sections.zh||sections.en)return sections.zh||sections.en;
+    return raw;
+  }
+  function cleanBody(text,lang){return pickSection(text,lang).replace(/<\/?details[^>]*>/gi,'').replace(/<summary>[\s\S]*?<\/summary>/gi,'').replace(/^#{1,6}\s+/gm,'').replace(/\*\*([^*]+)\*\*/g,'$1').replace(/`([^`]+)`/g,'$1').trim();}
   function render(){
     const box=document.getElementById('releases'); box.textContent='';
     if(!releases){const p=document.createElement('p');p.className='status';p.textContent=copy[language].loading;box.appendChild(p);return;}
@@ -170,7 +184,7 @@
       if(i===0){const b=document.createElement('span');b.className='latest';b.textContent=copy[language].latest;head.appendChild(b);}
       if(r.published_at){const t=document.createElement('time');t.dateTime=r.published_at;t.textContent=new Date(r.published_at).toLocaleDateString(language==='zh'?'zh-CN':'en-US',{year:'numeric',month:'short',day:'numeric'});head.appendChild(t);}
       sec.appendChild(head);
-      const body=document.createElement('div');body.className='release-body';body.textContent=cleanBody(r.body);sec.appendChild(body);
+      const body=document.createElement('div');body.className='release-body';body.textContent=cleanBody(r.body,language);sec.appendChild(body);
       if(r.html_url){const p=document.createElement('p');const a=document.createElement('a');a.href=r.html_url;a.textContent='GitHub';p.appendChild(a);sec.appendChild(p);}
       box.appendChild(sec);
     });
