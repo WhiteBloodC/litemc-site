@@ -58,6 +58,17 @@ html{scroll-padding-top:var(--nav-height)}.wrap{width:min(1080px,calc(100% - 80p
 .hero-cta-row{gap:18px;align-items:center}.hero-cta-row>.explore-button{display:grid;grid-template-columns:minmax(0,1fr) 40px;align-items:center;column-gap:16px;width:232px;min-width:0;min-height:58px;margin:7px 0 0;padding:8px 9px 8px 24px;font-size:15px;font-weight:550;line-height:1.25;text-align:left;letter-spacing:-.2px}.hero-cta-row>.explore-button>span:first-child{white-space:nowrap}.hero-cta-row>.explore-button>.button-arrow{width:40px;height:40px;flex:none}.hero-cta-row>.explore-button .button-arrow svg{width:18px;height:18px;stroke-width:1.6}
 @media(max-width:600px){.hero-cta-row{gap:12px;flex-wrap:wrap}.hero-cta-row>.explore-button{width:min(100%,232px);min-height:52px;grid-template-columns:minmax(0,1fr) 36px;column-gap:14px;padding:7px 7px 7px 22px;margin-top:5px;font-size:14px}.hero-cta-row>.explore-button>.button-arrow{width:36px;height:36px}.hero-cta-row>.explore-button .button-arrow svg{width:16px;height:16px}}
 
+
+    /* Mobile top bar: brand + actions on row 1, links scroll on row 2 */
+    @media(max-width:700px){
+      .site-header{height:auto}
+      .nav{flex-wrap:wrap;gap:8px 10px;padding-top:10px;padding-bottom:10px;height:auto}
+      .brand{margin-right:auto}
+      .nav-actions{margin-left:auto;flex:none}
+      .nav-links{order:3;width:100%;margin-left:0;gap:18px;font-size:12px;overflow-x:auto;white-space:nowrap;padding:2px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+      .nav-links::-webkit-scrollbar{display:none}
+      .nav-links a{flex:none;padding:4px 0}
+    }
 </style>
   
   
@@ -67,7 +78,7 @@ html{scroll-padding-top:var(--nav-height)}.wrap{width:min(1080px,calc(100% - 80p
   <header class="site-header">
     <nav class="nav wrap" aria-label="Main navigation" data-i18n-aria="navigation">
       <a href="#" class="brand" aria-label="LiteMC home"><svg class="litemc-mark" width="25" height="28" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 36" fill="none"><path d="m16 2 13 7.5v16L16 34 3 26V9.5L16 2Z" fill="#e1eadd" stroke="#31573c" stroke-width="1.8" stroke-linejoin="round"/><path d="m3 9.5 13 8 13-8M16 17.5V34" stroke="#31573c" stroke-width="1.8" stroke-linejoin="round"/></svg><span>LiteMC</span></a>
-      <div class="nav-links"><a href="#features" data-i18n="navFeatures">Overview</a><a href="#appearance" data-i18n="navAppearance">Design</a><a href="/faq/" data-i18n="navFaq">FAQ</a></div>
+      <div class="nav-links"><a href="#features" data-i18n="navFeatures">Overview</a><a href="#appearance" data-i18n="navAppearance">Design</a><a href="/faq/" data-i18n="navFaq">FAQ</a><a href="/changelog/">Changelog</a></div>
       <div class="nav-actions"><button class="language-toggle" id="language-toggle" type="button" aria-label="Switch to Chinese"><svg class="language-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18 5-5 5-13 0-18Z"/></svg><span id="language-label" lang="zh-CN">中文</span></button><a href="https://download.litemc.org/" class="nav-soon"><span class="live-dot"></span><span data-i18n="comingSoon">Download</span></a></div>
     </nav>
   </header>
@@ -304,6 +315,7 @@ function setLanguage(nextLanguage) {
   language = nextLanguage;
   document.querySelectorAll('a[href^="https://download.litemc.org"]').forEach(a => {a.href = 'https://download.litemc.org/?lang=' + language;});
   document.querySelectorAll('a[href^="/faq/"]').forEach(a => {a.href = '/faq/?lang=' + language;});
+  document.querySelectorAll('a[href^="/changelog/"]').forEach(a => {a.href = '/changelog/?lang=' + language;});
   document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en';
   document.title = copy[language].pageTitle;
   document.querySelector('meta[name="description"]').content = copy[language].description;
