@@ -90,6 +90,17 @@
       html{scroll-behavior:auto}
       *,*::before,*::after{transition:none!important}
     }
+
+    /* Mobile top bar: brand + actions on row 1, links scroll on row 2 */
+    @media(max-width:700px){
+      .site-header{height:auto}
+      .nav{flex-wrap:wrap;gap:8px 10px;padding-top:10px;padding-bottom:10px;height:auto}
+      .brand{margin-right:auto}
+      .nav-actions{margin-left:auto;flex:none}
+      .nav-links{order:3;width:100%;margin-left:0;gap:18px;font-size:12px;overflow-x:auto;white-space:nowrap;padding:2px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+      .nav-links::-webkit-scrollbar{display:none}
+      .nav-links a{flex:none;padding:4px 0}
+    }
   </style>
 </head>
 <body>
@@ -101,6 +112,7 @@
         <a href="/#features" data-i18n="navFeatures">Overview</a>
         <a href="/#appearance" data-i18n="navAppearance">Design</a>
         <a href="/faq/" aria-current="page">FAQ</a>
+        <a href="/changelog/">Changelog</a>
       </div>
       <div class="nav-actions">
         <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch to Chinese"><svg class="language-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18 5-5 5-13 0-18Z"/></svg><span id="language-label" lang="zh-CN">中文</span></button>
@@ -278,6 +290,9 @@
     });
     document.querySelectorAll('a[href^="/faq/"]').forEach(a => {
       a.href = '/faq/?lang=' + language;
+    });
+    document.querySelectorAll('a[href^="/changelog/"]').forEach(a => {
+      a.href = '/changelog/?lang=' + language;
     });
     const label = document.getElementById('language-label');
     label.textContent = language === 'en' ? '中文' : 'EN';
