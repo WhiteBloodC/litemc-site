@@ -67,7 +67,7 @@ html{scroll-padding-top:var(--nav-height)}.wrap{width:min(1080px,calc(100% - 80p
   <header class="site-header">
     <nav class="nav wrap" aria-label="Main navigation" data-i18n-aria="navigation">
       <a href="#" class="brand" aria-label="LiteMC home"><svg class="litemc-mark" width="25" height="28" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 36" fill="none"><path d="m16 2 13 7.5v16L16 34 3 26V9.5L16 2Z" fill="#e1eadd" stroke="#31573c" stroke-width="1.8" stroke-linejoin="round"/><path d="m3 9.5 13 8 13-8M16 17.5V34" stroke="#31573c" stroke-width="1.8" stroke-linejoin="round"/></svg><span>LiteMC</span></a>
-      <div class="nav-links"><a href="#features" data-i18n="navFeatures">Overview</a><a href="#appearance" data-i18n="navAppearance">Design</a></div>
+      <div class="nav-links"><a href="#features" data-i18n="navFeatures">Overview</a><a href="#appearance" data-i18n="navAppearance">Design</a><a href="/faq/" data-i18n="navFaq">FAQ</a></div>
       <div class="nav-actions"><button class="language-toggle" id="language-toggle" type="button" aria-label="Switch to Chinese"><svg class="language-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18 5-5 5-13 0-18Z"/></svg><span id="language-label" lang="zh-CN">中文</span></button><a href="https://download.litemc.org/" class="nav-soon"><span class="live-dot"></span><span data-i18n="comingSoon">Download</span></a></div>
     </nav>
   </header>
@@ -152,7 +152,7 @@ const copy = {
   en: {
     pageTitle: 'LiteMC — Minecraft. Made simple.',
     description: 'LiteMC is a Minecraft Java launcher for versions, mods, shaders and accounts.',
-    skip: 'Skip to content', navigation: 'Main navigation', navFeatures: 'Overview', navAppearance: 'Design', comingSoon: 'Download',
+    skip: 'Skip to content', navigation: 'Main navigation', navFeatures: 'Overview', navAppearance: 'Design', navFaq: 'FAQ', comingSoon: 'Download',
     eyebrow: 'MINECRAFT JAVA LAUNCHER', heroLine1: 'Minecraft.', heroLine2: 'Made simple.',
     heroDescription: 'Versions, mods, and shaders. Managed in one place.', explore: 'Explore LiteMC',
     showcaseLabel: 'Interactive launcher concept', demoNavigation: 'Preview navigation', play: 'Play', versions: 'Versions', mods: 'Mods', shaders: 'Shaders', settings: 'Settings',
@@ -179,7 +179,7 @@ const copy = {
   },
   zh: {
     pageTitle: 'LiteMC — Minecraft，简单启动。', description: 'LiteMC，一款简洁的 Minecraft Java 启动器。版本、模组、光影，一处管理。',
-    skip: '跳转到内容', navigation: '主导航', navFeatures: '概览', navAppearance: '设计', comingSoon: '下载',
+    skip: '跳转到内容', navigation: '主导航', navFeatures: '概览', navAppearance: '设计', navFaq: '常见问题', comingSoon: '下载',
     eyebrow: 'MINECRAFT JAVA 启动器', heroLine1: 'Minecraft，', heroLine2: '简单启动。', heroDescription: '版本、模组、光影，一处管理。', explore: '了解 LiteMC',
     showcaseLabel: '启动器交互式概念演示', demoNavigation: '演示导航', play: '启动', versions: '版本', mods: '模组', shaders: '光影', settings: '设置',
     ready: '下一个世界，等你出发。', launch: '启动游戏', toast: '这里是界面演示，请通过「下载 LiteMC」获取应用。', caption: '选好版本，直接出发。', concept: '交互式概念演示',
@@ -303,6 +303,7 @@ function renderTheme() {
 function setLanguage(nextLanguage) {
   language = nextLanguage;
   document.querySelectorAll('a[href^="https://download.litemc.org"]').forEach(a => {a.href = 'https://download.litemc.org/?lang=' + language;});
+  document.querySelectorAll('a[href^="/faq/"]').forEach(a => {a.href = '/faq/?lang=' + language;});
   document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en';
   document.title = copy[language].pageTitle;
   document.querySelector('meta[name="description"]').content = copy[language].description;
