@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f5">
+  <meta name="description" content="LiteMC and CrashMD privacy: what is stored, what is not, and when a crash log leaves your browser.">
+  <meta property="og:title" content="Privacy — LiteMC">
+  <meta property="og:description" content="What LiteMC and CrashMD store, what they do not, and when a crash log leaves your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://litemc.org/privacy/">
+  <meta property="og:image" content="https://litemc.org/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Privacy — LiteMC</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 36' fill='none'%3E%3Cpath d='m16 2 13 7.5v16L16 34 3 26V9.5L16 2Z' fill='%23e1eadd' stroke='%2331573c' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='m3 9.5 13 8 13-8M16 17.5V34' stroke='%2331573c' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E" type="image/svg+xml">
+  <style>
+    :root{--ink:#253126;--muted:#617057;--line:#dfe5da;--paper:#f8f9f6}
+    *{box-sizing:border-box}
+    body{margin:0;color:var(--ink);background:var(--paper);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:#31573c}
+    .wrap{width:min(820px,calc(100% - 48px));margin-inline:auto}
+    header{border-bottom:1px solid var(--line);background:#f8faf5}
+    .nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+    .brand{display:inline-flex;align-items:center;gap:9px;font-size:20px;font-weight:650;letter-spacing:-.5px;color:var(--ink);text-decoration:none}
+    .nav-links{display:flex;gap:22px;font-size:14px}
+    .nav-links a{color:#526048;text-decoration:none;white-space:nowrap}
+    .lang{border:1px solid #bfcdb2;border-radius:30px;padding:7px 13px;background:#fff;color:#3f5a30;font:inherit;font-size:13px;cursor:pointer}
+    main{padding:52px 0 72px}
+    h1{font-size:40px;letter-spacing:-1.5px;margin:0 0 8px}
+    .updated{color:var(--muted);font-size:14px;margin:0 0 36px}
+    h2{font-size:20px;margin:34px 0 10px;letter-spacing:-.4px}
+    p,li{font-size:15.5px;line-height:1.8;color:#374435}
+    ul{padding-left:20px;margin:8px 0}
+    footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:13px}
+    footer a{color:var(--muted)}
+    @media(max-width:720px){.nav-links{display:none}h1{font-size:32px}}
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav wrap">
+      <a href="/" class="brand"><svg width="25" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 36" fill="none"><path d="m16 2 13 7.5v16L16 34 3 26V9.5L16 2Z" fill="#e1eadd" stroke="#31573c" stroke-width="1.8" stroke-linejoin="round"/><path d="m3 9.5 13 8 13-8M16 17.5V34" stroke="#31573c" stroke-width="1.8" stroke-linejoin="round"/></svg><span>LiteMC</span></a>
+      <div class="nav-links">
+        <a href="/#features">Overview</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/changelog/">Changelog</a>
+        <a href="https://crashmd.litemc.org">CrashMD</a>
+      </div>
+      <button class="lang" id="langToggle" type="button">中文</button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section id="en">
+      <h1>Privacy</h1>
+      <p class="updated">Last updated 18 December 2026. This page covers litemc.org, download.litemc.org and crashmd.litemc.org.</p>
+
+      <h2>The short version</h2>
+      <p>There are no accounts on these sites and no advertising or tracking cookies. CrashMD's rule-based diagnosis runs in your browser. Your crash log only leaves your browser when the rules cannot identify the problem and the AI fallback is used.</p>
+
+      <h2>CrashMD</h2>
+      <ul>
+        <li><b>Rule diagnosis stays local.</b> When a known pattern matches, the diagnosis is produced in your browser and the log is not uploaded.</li>
+        <li><b>AI fallback.</b> If no rule matches, up to the first 60,000 characters of the log are sent to our diagnosis API, which passes them to an AI model provider (currently DeepSeek) to produce a diagnosis. We do not store the log. Before pasting, remove anything personal you do not want to share — logs can contain usernames, file paths and server addresses.</li>
+        <li><b>Anonymous counts.</b> We store counts only: the kind of event (diagnosed, fixed, still crashing), the diagnosis category, the source (rule, AI or sample) and the day. No log text, no IP address and no username are stored with these counts.</li>
+        <li><b>Feedback.</b> If you type feedback and send it, that text is stored so we can read it. Do not put personal information in it.</li>
+        <li><b>On your device.</b> CrashMD keeps a random session ID and your own diagnosis counts in your browser's local storage, used for rate limiting and the counter you see. Clearing site data removes them.</li>
+        <li><b>Share links.</b> A shared prescription link contains the diagnosis text in the link itself. It does not contain your log, and opening it does not upload anything.</li>
+      </ul>
+
+      <h2>LiteMC website and downloads</h2>
+      <p>The website is static pages. Downloads are served from GitHub Releases. The download page asks GitHub's public API for the latest version and file sizes; GitHub sees that request like any other visit to GitHub.</p>
+      <p>In the LiteMC launcher, Microsoft account sign-in happens with Microsoft — your Microsoft password is never sent to us. Offline accounts stay on your computer.</p>
+
+      <h2>Email</h2>
+      <p>If you email <a href="mailto:support@litemc.org">support@litemc.org</a>, we use your address and message only to reply and to fix the problem you reported.</p>
+
+      <h2>Who else is involved</h2>
+      <p>These sites run on GitHub Pages (website), Microsoft Azure (CrashMD and its anonymous counts) and Cloudflare (DNS, and proxying for crashmd.litemc.org). Like most hosts, they may keep standard server logs, such as IP addresses, for security and operation. We do not sell data or use it for advertising.</p>
+
+      <h2>Contact</h2>
+      <p>Questions about this page: <a href="mailto:support@litemc.org">support@litemc.org</a>. Security issues: <a href="mailto:security@litemc.org">security@litemc.org</a>.</p>
+      <p>LiteMC and CrashMD are independent projects and are not affiliated with Mojang or Microsoft.</p>
+    </section>
+
+    <section id="zh" hidden>
+      <h1>隐私</h1>
+      <p class="updated">更新于 2026 年 12 月 18 日。本页适用于 litemc.org、download.litemc.org 和 crashmd.litemc.org。</p>
+
+      <h2>简单说</h2>
+      <p>这些网站没有账号，也没有广告或追踪 Cookie。CrashMD 的规则诊断在你的浏览器里运行。只有规则判断不了、需要用 AI 兜底时，崩溃日志才会离开你的浏览器。</p>
+
+      <h2>CrashMD</h2>
+      <ul>
+        <li><b>规则诊断在本地完成。</b>命中已知问题时，诊断在浏览器里生成，日志不会上传。</li>
+        <li><b>AI 兜底。</b>规则没有命中时，日志的前 60,000 个字符会发送到我们的诊断接口，再由接口转给 AI 模型服务商（目前是 DeepSeek）生成诊断。我们不保存日志。粘贴前请删掉不想分享的个人信息——日志里可能有用户名、文件路径和服务器地址。</li>
+        <li><b>匿名计数。</b>我们只保存计数：事件类型（已诊断、已修复、仍在崩溃）、诊断类别、来源（规则、AI 或示例）和日期。计数里不保存日志内容、IP 地址和用户名。</li>
+        <li><b>反馈。</b>你填写并发送的反馈文字会被保存，方便我们查看。请不要在里面写个人信息。</li>
+        <li><b>你的设备上。</b>CrashMD 会在浏览器本地存储里放一个随机 session ID 和你自己的诊断计数，用于限流和页面上的计数显示。清除站点数据即可删除。</li>
+        <li><b>分享链接。</b>处方分享链接里包含的是诊断文字本身，不包含你的日志；打开链接也不会上传任何东西。</li>
+      </ul>
+
+      <h2>LiteMC 网站和下载</h2>
+      <p>网站是静态页面，安装包从 GitHub Releases 下载。下载页会向 GitHub 的公开接口查询最新版本和文件大小；GitHub 会像处理普通访问一样看到这个请求。</p>
+      <p>在 LiteMC 启动器里，Microsoft 账号登录是和 Microsoft 完成的，你的 Microsoft 密码不会发送给我们。离线账号只保存在你的电脑上。</p>
+
+      <h2>邮件</h2>
+      <p>如果你发邮件到 <a href="mailto:support@litemc.org">support@litemc.org</a>，我们只用你的地址和邮件内容来回复你、处理你报告的问题。</p>
+
+      <h2>涉及的第三方</h2>
+      <p>这些网站运行在 GitHub Pages（网站）、Microsoft Azure（CrashMD 和匿名计数）和 Cloudflare（DNS，以及 crashmd.litemc.org 的代理）上。和大多数托管服务一样，它们可能出于安全和运维保存常规服务器日志，例如 IP 地址。我们不出售数据，也不用于广告。</p>
+
+      <h2>联系</h2>
+      <p>关于本页的问题：<a href="mailto:support@litemc.org">support@litemc.org</a>。安全问题：<a href="mailto:security@litemc.org">security@litemc.org</a>。</p>
+      <p>LiteMC 和 CrashMD 是独立项目，与 Mojang 或 Microsoft 无关。</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">LiteMC · <a href="/faq/">FAQ</a> · <a href="/changelog/">Changelog</a> · <a href="https://crashmd.litemc.org">CrashMD</a></div>
+  </footer>
+
+  <script>
+    var lang = new URLSearchParams(location.search).get('lang');
+    if (lang !== 'zh' && lang !== 'en') {
+      try { lang = localStorage.getItem('litemc-language') === 'zh' ? 'zh' : 'en'; } catch (e) { lang = 'en'; }
+    }
+    function apply() {
+      document.getElementById('en').hidden = lang !== 'en';
+      document.getElementById('zh').hidden = lang !== 'zh';
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      document.title = lang === 'zh' ? '隐私 — LiteMC' : 'Privacy — LiteMC';
+      document.getElementById('langToggle').textContent = lang === 'zh' ? 'EN' : '中文';
+    }
+    document.getElementById('langToggle').addEventListener('click', function () {
+      lang = lang === 'zh' ? 'en' : 'zh';
+      try { localStorage.setItem('litemc-language', lang); } catch (e) {}
+      apply();
+    });
+    apply();
+  </script>
+</body>
+</html>
