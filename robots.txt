@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /win
+Disallow: /mac
+Disallow: /crash
+Disallow: /github
+
+Sitemap: https://litemc.org/sitemap.xml
