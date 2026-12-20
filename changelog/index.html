@@ -169,7 +169,7 @@
   let language='en', releases=null, usedFallback=false;
   const params=new URLSearchParams(window.location.search);
   if(params.get('lang')==='zh'||params.get('lang')==='en'){language=params.get('lang');}
-  else{try{if(localStorage.getItem('litemc-language')==='zh')language='zh';}catch{}}
+  else{try{var _c=(document.cookie.match(/(?:^|; )litemc-language=(zh|en)/)||[])[1];var _s=localStorage.getItem('litemc-language');language=(_c==='zh'||_c==='en')?_c:((_s==='zh'||_s==='en')?_s:'en');}catch{}}
   function pickSection(text,lang){
     const raw=String(text||'').replace(/\r\n/g,'\n');
     const sections={};
@@ -228,5 +228,24 @@
     .catch(()=>{releases=FALLBACK;usedFallback=true;render();});
   </script>
   <script src="/content-loader.js?v=1" defer></script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9320b9360e0f4dab87bf3713307b4013"}'></script><!-- End Cloudflare Web Analytics --></body>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9320b9360e0f4dab87bf3713307b4013"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+/* Keep language consistent across all LiteMC pages/subdomains */
+(function(){
+  function cur(){return document.documentElement.lang&&document.documentElement.lang.indexOf('zh')===0?'zh':'en';}
+  function store(l){try{localStorage.setItem('litemc-language',l);}catch(e){}
+    document.cookie='litemc-language='+l+'; Domain=.litemc.org; Path=/; Max-Age=31536000; SameSite=Lax';}
+  function rewrite(){var l=cur();document.querySelectorAll('a[href]').forEach(function(a){
+    var h=a.getAttribute('href');if(!h||h[0]==='#'||/^(mailto:|tel:|javascript:)/i.test(h))return;
+    try{var u=new URL(h,location.href);
+      if(!/(^|\.)litemc\.org$/.test(u.hostname))return;
+      if(/\.(zip|exe|dmg|txt|json|ico|png|jpg)$/i.test(u.pathname))return;
+      u.searchParams.set('lang',l);a.href=u.toString();}catch(e){}});}
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a)rewrite();},true);
+  ['language-toggle','langToggle','lang-toggle'].forEach(function(id){var b=document.getElementById(id);
+    if(b)b.addEventListener('click',function(){setTimeout(function(){store(cur());rewrite();},0);});});
+  store(cur());rewrite();
+})();
+</script>
+</body>
 </html>
