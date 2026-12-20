@@ -348,7 +348,7 @@ function setLanguage(nextLanguage) {
   document.querySelectorAll('[data-story-step]').forEach((button, i) => {button.setAttribute('aria-label', copy[language]['storyTitle' + (i + 1)]);});
 }
 // English on the first visit. Remember only an explicit language choice.
-try {if (localStorage.getItem('litemc-language') === 'zh') language = 'zh';} catch {}
+try {var _p=new URLSearchParams(location.search).get('lang');var _c=(document.cookie.match(/(?:^|; )litemc-language=(zh|en)/)||[])[1];var _s=localStorage.getItem('litemc-language');language=(_p==='zh'||_p==='en')?_p:((_c==='zh'||_c==='en')?_c:((_s==='zh'||_s==='en')?_s:'en'));} catch {}
 setLanguage(language);
  document.getElementById('language-toggle').addEventListener('click', () => {
   setLanguage(language === 'en' ? 'zh' : 'en');
@@ -562,6 +562,25 @@ document.getElementById('chapter-previous').addEventListener('click',()=>goToCha
 
 </script>
 <script src="content-loader.js?v=1" defer></script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9320b9360e0f4dab87bf3713307b4013"}'></script><!-- End Cloudflare Web Analytics --></body>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9320b9360e0f4dab87bf3713307b4013"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+/* Keep language consistent across all LiteMC pages/subdomains */
+(function(){
+  function cur(){return document.documentElement.lang&&document.documentElement.lang.indexOf('zh')===0?'zh':'en';}
+  function store(l){try{localStorage.setItem('litemc-language',l);}catch(e){}
+    document.cookie='litemc-language='+l+'; Domain=.litemc.org; Path=/; Max-Age=31536000; SameSite=Lax';}
+  function rewrite(){var l=cur();document.querySelectorAll('a[href]').forEach(function(a){
+    var h=a.getAttribute('href');if(!h||h[0]==='#'||/^(mailto:|tel:|javascript:)/i.test(h))return;
+    try{var u=new URL(h,location.href);
+      if(!/(^|\.)litemc\.org$/.test(u.hostname))return;
+      if(/\.(zip|exe|dmg|txt|json|ico|png|jpg)$/i.test(u.pathname))return;
+      u.searchParams.set('lang',l);a.href=u.toString();}catch(e){}});}
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a)rewrite();},true);
+  ['language-toggle','langToggle','lang-toggle'].forEach(function(id){var b=document.getElementById(id);
+    if(b)b.addEventListener('click',function(){setTimeout(function(){store(cur());rewrite();},0);});});
+  store(cur());rewrite();
+})();
+</script>
+</body>
 </html>
 
